@@ -152,17 +152,6 @@ html:has(#color-scheme-selector-light:checked) {
         @apply pr-4;
     }
 
-    .breadcrumbs {
-        @apply pt-8 pb-2;
-
-    }
-
-    .breadcrumbs-separator, .breadcrumbs-item {
-        @apply text-sm;
-        font-family: 'Inter', var(--font-sans);
-        @apply font-light;
-    }
-
     h1, h2, h3, h4, h5, h6 {
         @apply pt-4 pb-2;
 
@@ -254,6 +243,41 @@ html:has(#color-scheme-selector-light:checked) {
     ol ol {
         @apply list-[lower-roman];
     }
+
+    .page-content {
+        @apply pt-4 pb-8;
+    }
+
+    /**/
+    /* Breadcrumbs section */
+    /**/
+    .breadcrumbs {
+        @apply pt-8 pb-2;
+    }
+
+    .breadcrumbs-separator, .breadcrumbs-item {
+        @apply text-xs;
+        font-family: 'Inter', var(--font-sans);
+        @apply font-light;
+    }
+    /**/
+    /* End breadcrumbs section */
+    /**/
+
+    /**/
+    /* Home page section */
+    /**/
+    .home-page-header {
+        /*
+        Home page does not have have breadcrumbs & the associated padding;
+        add padding to create separation from header/nav area.
+        */
+        @apply pt-4;
+    }
+
+    /**/
+    /* End home page section */
+    /**/
 
 
     /**/
@@ -377,8 +401,73 @@ html:has(#color-scheme-selector-light:checked) {
     .page-header-date, .terms {
         @apply pt-2 pb-2;
     }
+
+    .table-of-contents {
+        summary {
+            @apply text-xl;
+            @apply font-medium;
+        }
+        nav { /* Use nav nesting to increase specificity */
+            @apply pt-0;
+            a {
+                @apply no-underline;
+            }
+            a:hover {
+                @apply underline;
+            }
+        }
+    }
     /**/
     /* End single page header section */
+    /**/
+
+
+    /**/
+    /* Single page content section */
+    /**/
+    .single-page-content {
+        a {
+            text-decoration: underline;
+        }
+
+        /*
+        Repeat list styling with higher specificity;
+        attempting to fix what appears to be a mobile Safari bug.
+        */
+        ol {
+            @apply pl-8;
+            @apply pb-2;
+            @apply list-decimal;
+        }
+        ol ol {
+            @apply list-[lower-roman];
+        }
+        ul {
+            @apply pl-8;
+            @apply pb-2;
+            @apply list-disc;
+        }
+        @supports (-webkit-touch-callout: none) {
+            /* CSS specific to iOS devices */
+            ol, ul {
+                -webkit-appearance: none;
+            }
+            ol li {
+                list-style-type: decimal;
+                display: list-item;
+            }
+            ol ol li {
+                list-style-type: lower-roman;
+                display: list-item;
+            }
+            ul li {
+                list-style-type: disc;
+                display: list-item;
+            }
+        }
+    }
+    /**/
+    /* End single page content section */
     /**/
 
 
