@@ -164,23 +164,205 @@ html:has(#color-scheme-selector-light:checked) {
     }
 
     h1, h2, h3, h4, h5, h6 {
-        @apply pt-4;
-        @apply pb-2;
-        font-family: 'Inter', var(--font-sans);
+        @apply pt-4 pb-2;
+
         @apply font-semibold;
+        font-family: 'Work Sans', var(--font-sans);
+
+        /* Specificity overrides later directives
+            to make code/pre font smaller */
+        pre {
+            font-size: inherit;
+        }
     }
 
     h1 {
         @apply text-4xl;
+        code {
+            @apply text-3xl;
+        }
     }
 
     h2 {
         @apply text-3xl;
+        code {
+            @apply text-2xl;
+        }
     }
 
     h3 {
         @apply text-2xl;
+        code {
+            @apply text-xl;
+        }
     }
+
+    h4 {
+        @apply text-xl;
+        code {
+            @apply text-lg;
+        }
+    }
+
+    a:hover {
+        @apply underline;
+    }
+
+    p {
+        @apply pt-2;
+        @apply pb-1;
+    }
+
+    p, blockquote, pre {
+        @apply overflow-auto;
+    }
+
+    .highlight {
+        @apply py-2;
+    }
+    pre {
+        @apply p-2;
+        /*@apply whitespace-pre-wrap;*/
+        @apply text-sm;
+    }
+
+    code, pre {
+        font-family: monospace;
+        @apply text-sm;
+    }
+
+    code {
+        @apply rounded-xs;
+    }
+
+    ul {
+        @apply pl-8;
+        @apply pb-2;
+        @apply list-disc;
+    }
+    ul {
+        h1, h2, h3, h4, h5, h6 {
+            @apply pt-2 pb-1;
+        }
+    }
+
+    ol {
+        @apply pl-8;
+        @apply pb-2;
+        @apply list-decimal;
+    }
+    ol ol {
+        @apply list-[lower-roman];
+    }
+
+
+    /**/
+    /* List layout section */
+    /**/
+    /*.list-page-header {*/
+    /*    @apply pb-4;*/
+    /*}*/
+    .list-page-header-title {
+        @apply pt-4 pb-2;
+    }
+    .list-page-header-description {
+        @apply p-0;
+        @apply font-normal;
+        /*@apply italic;*/
+    }
+
+    .section-pages-list {
+        @apply pb-8;
+    }
+
+    .sections-list {
+        h1, h2, h3, h4, h5, h6 {
+            @apply pt-2 pb-1;
+        }
+
+        .pages-list-type-header {
+            @apply text-xl;
+            @apply font-normal;
+            font-family: 'Inter', var(--font-sans);
+        }
+
+        .pages-list-item-title {
+            /*@apply pt-0 pb-0;*/
+            @apply text-xl;
+        }
+
+        .pages-list-item-description {
+            @apply pt-0 pb-0;
+            @apply text-base;
+            @apply font-light;
+            @apply italic;
+            font-family: 'Inter', var(--font-sans);
+        }
+
+        ul {
+            @apply pl-6;
+            @apply pb-2;
+            @apply list-disc;
+        }
+        ul ul {
+            @apply pl-6;
+            @apply pb-2;
+            @apply list-disc;
+        }
+    }
+    .pages-list {
+
+        h1, h2, h3, h4, h5, h6 {
+            @apply pt-2 pb-1;
+        }
+
+        .pages-list-type-header {
+            @apply text-xl;
+            @apply font-normal;
+            font-family: 'Inter', var(--font-sans);
+        }
+
+        .pages-list-item-title {
+            /*@apply pt-0 pb-0;*/
+            @apply text-xl;
+        }
+
+        .pages-list-item-description {
+            @apply pt-0 pb-0;
+            @apply text-base;
+            @apply font-light;
+            @apply italic;
+            font-family: 'Inter', var(--font-sans);
+        }
+
+        ul {
+            @apply pl-6;
+            @apply pb-2;
+            @apply list-disc;
+        }
+    }
+    /**/
+    /* End list layout section */
+    /**/
+
+    /**/
+    /* Taxonomy (terms list) layout section */
+    /**/
+    .taxonomy-terms-list {
+        @apply pb-8;
+
+        ul {
+            @apply pl-6;
+            @apply pb-2;
+            @apply list-disc;
+        }
+        .terms-list-item-title {
+            @apply text-xl;
+        }
+    }
+    /**/
+    /* End taxonomy (terms list) layout section */
+    /**/
 
     /**/
     /* Single page header section */

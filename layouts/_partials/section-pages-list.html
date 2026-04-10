@@ -10,13 +10,13 @@ Renders a list of direction child Sections, then RegularPages for a Hugo section
 <div class="section-pages-list">
 
     {{- if $page.Sections }} <!-- List direct child Sections-->
-    <div class="pages-list">
-      <div class="pages-list-header">
+    <div class="sections-list">
+      <div class="sections-list-header">
         <h2>Sections</h2>
       </div>
       <ul>
           {{- range sort $page.Sections ".Params.weight" }}
-            <li>{{ partial "pages-list-item.html" (dict "page" . "titleElement" "h3" "descElement" "h4") }}</li>
+            <li>{{ partial "pages-list-item.html" (dict "page" . "titleElement" "h3" "descElement" "p" "titleIsLink" true) }}</li>
           {{- end }}
       </ul>
     </div>
@@ -29,7 +29,7 @@ Renders a list of direction child Sections, then RegularPages for a Hugo section
       </div>
       <ul>
           {{- range sort $page.RegularPages ".Params.weight" }}
-            <li>{{ partial "pages-list-item.html" (dict "page" . "titleElement" "h3" "descElement" "h4") }}</li>
+            <li>{{ partial "pages-list-item.html" (dict "page" . "titleElement" "h3" "descElement" "p" "titleIsLink" true) }}</li>
           {{- end }}
       </ul>
     </div>

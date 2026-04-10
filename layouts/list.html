@@ -2,10 +2,10 @@
 
     {{ partial "breadcrumbs.html" (dict "page" .) }}
 
-    {{ partial "pages-list-item.html" (dict "page" . "titleElement" "h1") }}
+    {{ partial "list-page-header.html" (dict "page" . "titleElement" "h1") }}
 
     {{- if .Content }}
-      <div class="section-content">
+      <div class="page-content list-content">
           {{ .Content }}
       </div>
       ---
