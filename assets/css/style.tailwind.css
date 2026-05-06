@@ -8,6 +8,7 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-gray-400: oklch(70.7% 0.022 261.325);
     --spacing: 0.25rem;
     --container-3xl: 48rem;
     --text-xs: 0.75rem;
@@ -599,9 +600,122 @@ html:has(#color-scheme-selector-light:checked) {
     padding-bottom: calc(var(--spacing) * 4);
     list-style-type: disc;
   }
-  ul h1, ul h2, ul h3, ul h4, ul h5, ul h6 {
+  ul {
+    h1, h2, h3, h4, h5, h6 {
+      padding-top: calc(var(--spacing) * 2);
+      padding-bottom: calc(var(--spacing) * 1);
+    }
+  }
+  ol {
+    padding-left: calc(var(--spacing) * 8);
+    padding-bottom: calc(var(--spacing) * 2);
+    list-style-type: decimal;
+  }
+  ol ol {
+    list-style-type: lower-roman;
+  }
+  header {
+    padding-top: calc(var(--spacing) * 8);
+    #header-site-title {
+      padding-top: calc(var(--spacing) * 2);
+      padding-bottom: calc(var(--spacing) * 2);
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+      font-family: 'Inter', var(--font-sans);
+      --tw-font-weight: var(--font-weight-bold);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+  nav {
+    display: inline-flex;
+    flex-wrap: wrap;
     padding-top: calc(var(--spacing) * 2);
-    padding-bottom: calc(var(--spacing) * 1);
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .nav-item {
+    display: inline-flex;
+    padding-right: calc(var(--spacing) * 4);
+  }
+  .nav-hr-bottom {
+    display: block;
+    border-color: var(--color-gray-400);
+  }
+  .breadcrumbs {
+    padding-top: calc(var(--spacing) * 8);
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .breadcrumbs-separator, .breadcrumbs-item {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    font-family: 'Inter', var(--font-sans);
+    --tw-font-weight: var(--font-weight-light);
+    font-weight: var(--font-weight-light);
+  }
+  .home-page-header {
+    padding-top: calc(var(--spacing) * 8);
+  }
+  .page-description {
+    padding-top: calc(var(--spacing) * 2);
+    padding-bottom: calc(var(--spacing) * 2);
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    font-family: 'Inter', var(--font-sans);
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .page-header-author {
+    padding-top: calc(var(--spacing) * 2);
+    padding-bottom: calc(var(--spacing) * 0);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .page-header-date {
+    padding-top: calc(var(--spacing) * 2);
+    padding-bottom: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .page-header-hr-bottom {
+    margin-top: calc(var(--spacing) * 4);
+    margin-bottom: calc(var(--spacing) * 2);
+    border-color: var(--color-gray-400);
+  }
+  .terms {
+    padding-top: calc(var(--spacing) * 2);
+    padding-bottom: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .terms-item {
+    padding: calc(var(--spacing) * 1);
+  }
+  .pagination-single {
+    display: flex;
+    justify-content: space-between;
+    padding-top: calc(var(--spacing) * 8);
+    padding-bottom: calc(var(--spacing) * 8);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-light);
+    font-weight: var(--font-weight-light);
+  }
+  .pagination-single-item {
+    flex-basis: calc(4/10 * 100%);
+    white-space: nowrap;
+    overflow: hidden;
+    text-wrap: wrap;
+  }
+  .pagination-single-item-keyword {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .pagination-single-item-name {
+    text-overflow: ellipsis;
+  }
+  .pagination-single-hr-bottom {
+    border-color: var(--color-gray-400);
   }
 }
 @property --tw-rotate-x {
