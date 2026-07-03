@@ -30,7 +30,7 @@ Defaults to "h3", to nest one size below the default h2 titleElement.
       {{ end }}
 
       {{- if $page.Description }}
-          {{- $descOpenTag := printf "<%s class=\"pages-list-item-description\">" $descElement | safeHTML }}
+          {{- $descOpenTag := printf "<%s class=\"pages-list-item-desc\">" $descElement | safeHTML }}
           {{- $descCloseTag := printf "</%s>" $descElement | safeHTML }}
           {{ $descOpenTag }}{{ $page.Description | markdownify }}{{ $descCloseTag }}
       {{- end }}

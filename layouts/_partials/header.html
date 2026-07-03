@@ -1,5 +1,9 @@
-<div class="header">
-  <span id="header-site-title"><a href="/">{{ .Site.Params.site.title.header.textPrefix}}{{ site.Title }}</a></span>
+<div id="site-header">
+  <span id="site-header-title-outer">
+    <a href="/">
+      <span id="site-header-title">{{ site.Title }}</span>
+    </a>
+  </span>
   <div>
     <fieldset id="color-scheme-selector">
       <label for="color-scheme-selector-light" class="color-scheme-option">
@@ -17,7 +21,7 @@
     <script>
       const colorSchemeSelector = document.getElementById("color-scheme-selector");
       colorSchemeSelector.addEventListener("change", (event) => {
-          localStorage.setItem("color-scheme", event.target.value);
+        localStorage.setItem("color-scheme", event.target.value);
       });
       const scheme = localStorage.getItem("color-scheme") || "auto";
       switch (scheme) {
@@ -30,11 +34,11 @@
         case "auto":
           switch (true) {
             case window.matchMedia &&
-              window.matchMedia("(prefers-color-scheme: light)").matches:
+            window.matchMedia("(prefers-color-scheme: light)").matches:
               document.getElementById("color-scheme-selector-light").checked = true;
               break;
             case window.matchMedia &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches:
+            window.matchMedia("(prefers-color-scheme: dark)").matches:
               document.getElementById("color-scheme-selector-dark").checked = true;
               break;
           }

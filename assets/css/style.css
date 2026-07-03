@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
-
 @import "tailwindcss";
 
 :root {
@@ -8,10 +6,10 @@
     --color-light-text: #111;
     --color-light-code: #111;
     --color-light-code-bg: #DDD;
-    --color-dark-bg: #111;
-    --color-dark-text: #FFF;
-    --color-dark-code: #FFF;
-    --color-dark-code-bg: #333;
+    --color-dark-bg: var(--color-neutral-900);
+    --color-dark-text: var(--color-neutral-100);
+    --color-dark-code: var(--color-neutral-200);
+    --color-dark-code-bg: var(--color-neutral-700);
 
     /* Apply variables from custom utilities */
     background-color: var(--background-color);
@@ -31,7 +29,7 @@
         display: none;
     }
 
-    main code, main pre code {
+    .terms-item, main code, main pre code {
         color: var(--color-light-code);
         background-color: var(--color-light-code-bg);
     }
@@ -50,7 +48,12 @@
         display: inline;
     }
 
-    main code {
+    .terms-item {
+        color: var(--color-dark-code);
+        background-color: var(--color-dark-code-bg);
+    }
+
+    .terms-item, main code {
         color: var(--color-dark-code);
         background-color: var(--color-dark-code-bg);
     }
@@ -97,7 +100,7 @@ html:has(#color-scheme-selector-light:checked) {
 /**/
 /*Begin color scheme selector layout section */
 /**/
-.header {
+#site-header {
     @apply w-full;
     @apply inline-flex;
     @apply flex-wrap;
@@ -126,93 +129,40 @@ html:has(#color-scheme-selector-light:checked) {
 /**/
 @layer base {
 
-    a:hover {
-        @apply underline;
+    :root {
+        @apply text-base;
+        font-family: 'Inter', var(--font-sans);
     }
 
-    header {
-        @apply pt-4;
-
-        #header-site-title {
-            @apply pt-4 pb-4;
-            @apply text-4xl;
-            font-family: 'Inter', var(--font-sans);
-            @apply font-bold;
-        }
-    }
-
-    nav {
-        @apply inline-flex;
-        @apply flex-wrap;
-        @apply pt-4 pb-2;
-    }
-
-    .nav-item {
-        @apply inline-flex;
-        @apply pr-4;
+    body {
+        @apply max-w-3xl;
+        @apply m-auto;
+        @apply px-8;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        @apply pt-4 pb-2;
-
-        @apply font-semibold;
-        font-family: 'Work Sans', var(--font-sans);
-
-        /* Specificity overrides later directives
-            to make code/pre font smaller */
-        pre {
-            font-size: inherit;
-        }
+        @apply font-medium;
     }
 
-    h1 {
-        @apply text-4xl;
-        code {
-            @apply text-3xl;
-        }
-    }
-
-    h2 {
-        @apply text-3xl;
-        code {
-            @apply text-2xl;
-        }
-    }
-
-    h3 {
-        @apply text-2xl;
-        code {
-            @apply text-xl;
-        }
-    }
-
-    h4 {
-        @apply text-xl;
-        code {
-            @apply text-lg;
-        }
-    }
+    /*h1 {*/
+    /*    @apply text-4xl; code { @apply text-3xl; }*/
+    /*}*/
+    /*h2 {*/
+    /*    @apply text-3xl; code { @apply text-2xl; }*/
+    /*}*/
+    /*h3 {*/
+    /*    @apply text-2xl; code { @apply text-xl; }*/
+    /*}*/
+    /*h4 {*/
+    /*    @apply text-xl; code { @apply text-lg; }*/
+    /*}*/
 
     a:hover {
         @apply underline;
-    }
-
-    p {
-        @apply pt-2;
-        @apply pb-1;
     }
 
     p, blockquote, pre {
         @apply overflow-auto;
-    }
-
-    .highlight {
-        @apply py-2;
-    }
-    pre {
-        @apply p-2;
-        /*@apply whitespace-pre-wrap;*/
-        @apply text-sm;
     }
 
     code, pre {
@@ -224,17 +174,6 @@ html:has(#color-scheme-selector-light:checked) {
         @apply rounded-xs;
     }
 
-    ul {
-        @apply pl-8;
-        @apply pb-2;
-        @apply list-disc;
-    }
-    ul {
-        h1, h2, h3, h4, h5, h6 {
-            @apply pt-2 pb-1;
-        }
-    }
-
     ol {
         @apply pl-8;
         @apply pb-2;
@@ -243,20 +182,132 @@ html:has(#color-scheme-selector-light:checked) {
     ol ol {
         @apply list-[lower-roman];
     }
-
-    .page-content {
-        @apply pt-4 pb-8;
+    ul {
+        @apply pl-8;
+        @apply pb-4;
+        @apply list-disc;
     }
+    /* Fix what appears to be a mobile Safari bug. */
+    @supports (-webkit-touch-callout: none) {
+        /* CSS specific to iOS devices */
+        ol, ul {
+            -webkit-appearance: none;
+        }
+        ol li {
+            list-style-type: decimal;
+            display: list-item;
+        }
+        ol ol li {
+            list-style-type: lower-roman;
+            display: list-item;
+        }
+        ul li {
+            list-style-type: disc;
+            display: list-item;
+        }
+    }
+
+    .page-header-hr-bottom {
+        @apply mt-2 mb-2;
+        @apply border-gray-300;
+    }
+
+    .main-hr-bottom {
+        @apply border-gray-300;
+    }
+
+    /**/
+    /* Top header section (above nav bar) */
+    /**/
+    #site-header {
+        @apply pt-8;
+
+        #site-header-title-outer {
+            @apply pt-2 pb-2;
+
+            a {
+                @apply no-underline;
+            }
+
+            @apply text-4xl;
+            @apply font-semibold;
+        }
+    }
+    /**/
+    /* End top header section (above nav bar) */
+    /**/
+
+    /**/
+    /* Nav bar section */
+    /**/
+    nav {
+        @apply inline-flex;
+        @apply flex-wrap;
+        @apply pt-4 pb-2;
+    }
+
+    .nav-item {
+        @apply inline-flex;
+        @apply pr-4;
+        @apply text-lg;
+    }
+
+    .nav-hr-bottom {
+        @apply border-gray-300;
+    }
+    /**/
+    /* End nav bar section */
+    /**/
+
+    /**/
+    /* General page content section; applies to all rendered markdown body text. */
+    /**/
+    .page-content {
+        @apply pt-4 pb-4;
+
+        h1, h2, h3, h4, h5, h6 {
+            @apply pt-4 pb-2;
+        }
+        h1 {
+            @apply text-4xl; code { @apply text-3xl; }
+        }
+        h2 {
+            @apply text-3xl; code { @apply text-2xl; }
+        }
+        h3 {
+            @apply text-2xl; code { @apply text-xl; }
+        }
+        h4 {
+            @apply text-xl; code { @apply text-lg; }
+        }
+
+        a {
+            text-decoration: underline;
+        }
+
+        p, .highlight {
+            @apply pt-2 pb-4;
+        }
+
+        pre {
+            @apply p-4;
+            /*@apply whitespace-pre-wrap;*/
+            @apply text-sm;
+        }
+    }
+    /**/
+    /* End general page content section */
+    /**/
 
     /**/
     /* Breadcrumbs section */
     /**/
     .breadcrumbs {
-        @apply pt-8 pb-2;
+        @apply pt-8 pb-0;
     }
 
     .breadcrumbs-separator, .breadcrumbs-item {
-        @apply text-xs;
+        @apply text-sm;
         font-family: 'Inter', var(--font-sans);
         @apply font-light;
     }
@@ -268,100 +319,57 @@ html:has(#color-scheme-selector-light:checked) {
     /* Home page section */
     /**/
     .home-page-header {
-        /*
-        Home page does not have have breadcrumbs & the associated padding;
-        add padding to create separation from header/nav area.
-        */
+        /* Home page does not have have breadcrumbs & the associated padding;
+        add padding to create separation from header/nav area. */
         @apply pt-4;
     }
-
     /**/
     /* End home page section */
     /**/
 
-
     /**/
     /* List layout section */
     /**/
-    /*.list-page-header {*/
-    /*    @apply pb-4;*/
-    /*}*/
-    .list-page-header-title {
+    .list-page-header {
         @apply pt-4 pb-2;
-    }
-    .list-page-header-description {
-        @apply p-0;
-        @apply font-normal;
-        /*@apply italic;*/
+
+        .list-page-header-title {
+            @apply pt-2 pb-1;
+            @apply text-4xl;
+        }
+        .list-page-header-desc {
+            @apply pt-2 pb-1;
+            @apply text-2xl;
+            @apply font-normal;
+        }
     }
 
     .section-pages-list {
-        @apply pb-8;
+        @apply pt-4 pb-4;
     }
 
-    .sections-list {
+    .sections-list, .pages-list {
         h1, h2, h3, h4, h5, h6 {
             @apply pt-2 pb-1;
         }
-
-        .pages-list-type-header {
-            @apply text-xl;
-            @apply font-normal;
-            font-family: 'Inter', var(--font-sans);
+        .sections-list-header {
+            @apply text-3xl;
         }
-
-        .pages-list-item-title {
-            /*@apply pt-0 pb-0;*/
-            @apply text-xl;
+        .pages-list-header {
+            @apply text-3xl;
         }
-
-        .pages-list-item-description {
-            @apply pt-0 pb-0;
-            @apply text-base;
+        .pages-list-item-title { /* Also used for sections-list items */
+            @apply text-xl;
+            @apply font-medium;
+        }
+        .pages-list-item-desc { /* Also used for sections-list items */
+            @apply text-sm;
             @apply font-light;
             @apply italic;
             font-family: 'Inter', var(--font-sans);
         }
-
         ul {
-            @apply pl-6;
-            @apply pb-2;
-            @apply list-disc;
-        }
-        ul ul {
-            @apply pl-6;
-            @apply pb-2;
-            @apply list-disc;
-        }
-    }
-    .pages-list {
-
-        h1, h2, h3, h4, h5, h6 {
-            @apply pt-2 pb-1;
-        }
-
-        .pages-list-type-header {
-            @apply text-xl;
-            @apply font-normal;
-            font-family: 'Inter', var(--font-sans);
-        }
-
-        .pages-list-item-title {
-            /*@apply pt-0 pb-0;*/
-            @apply text-xl;
-        }
-
-        .pages-list-item-description {
-            @apply pt-0 pb-0;
-            @apply text-base;
-            @apply font-light;
-            @apply italic;
-            font-family: 'Inter', var(--font-sans);
-        }
-
-        ul {
-            @apply pl-6;
-            @apply pb-2;
+            @apply pl-6 pb-0;
             @apply list-disc;
         }
     }
@@ -373,11 +381,11 @@ html:has(#color-scheme-selector-light:checked) {
     /* Taxonomy (terms list) layout section */
     /**/
     .taxonomy-terms-list {
-        @apply pb-8;
+        @apply pt-4 pb-4;
 
         ul {
             @apply pl-6;
-            @apply pb-2;
+            @apply pb-4;
             @apply list-disc;
         }
         .terms-list-item-title {
@@ -391,18 +399,54 @@ html:has(#color-scheme-selector-light:checked) {
     /**/
     /* Single page header section */
     /**/
-    .page-description {
+    .single-page-header {
         @apply pt-4 pb-2;
-        @apply text-2xl;
-        font-family: 'Inter', var(--font-sans);
-        @apply font-semibold;
-    }
 
-    .page-header-date, .terms {
-        @apply pt-2 pb-2;
+        .single-page-header-top {
+            .single-page-header-title {
+                @apply pt-2 pb-1;
+                @apply text-4xl;
+            }
+            .single-page-header-desc {
+                @apply pt-2 pb-1;
+                @apply text-2xl;
+                @apply font-normal;
+            }
+            .terms {
+                @apply pt-2 pb-1;
+                @apply text-xs;
+            }
+            .terms-item {
+                @apply mr-2;
+                @apply rounded-sm;
+                @apply px-1 py-0.5;
+
+            }
+        }
+
+        .single-page-header-divider {
+            @apply mt-2 mb-2;
+            /* Mirror page-header-hr-bottom */
+        }
+
+        .single-page-header-bottom {
+            .single-page-header-author {
+                @apply pt-1 pb-0;
+                @apply text-sm;
+                @apply font-normal;
+            }
+            .single-page-header-date {
+                @apply pt-1 pb-0;
+                @apply text-xs;
+            }
+        }
     }
+    /**/
+    /* End single page header section */
+    /**/
 
     .table-of-contents {
+        @apply pt-4 pb-4;
         summary {
             @apply text-xl;
             @apply font-medium;
@@ -417,213 +461,15 @@ html:has(#color-scheme-selector-light:checked) {
             }
         }
     }
-    /**/
-    /* End single page header section */
-    /**/
-
 
     /**/
     /* Single page content section */
     /**/
     .single-page-content {
-        a {
-            text-decoration: underline;
-        }
 
-        /*
-        Repeat list styling with higher specificity;
-        attempting to fix what appears to be a mobile Safari bug.
-        */
-        ol {
-            @apply pl-8;
-            @apply pb-2;
-            @apply list-decimal;
-        }
-        ol ol {
-            @apply list-[lower-roman];
-        }
-        ul {
-            @apply pl-8;
-            @apply pb-2;
-            @apply list-disc;
-        }
-        @supports (-webkit-touch-callout: none) {
-            /* CSS specific to iOS devices */
-            ol, ul {
-                -webkit-appearance: none;
-            }
-            ol li {
-                list-style-type: decimal;
-                display: list-item;
-            }
-            ol ol li {
-                list-style-type: lower-roman;
-                display: list-item;
-            }
-            ul li {
-                list-style-type: disc;
-                display: list-item;
-            }
-        }
     }
     /**/
     /* End single page content section */
-    /**/
-
-
-    body {
-        @apply max-w-3xl;
-        @apply m-auto;
-        @apply px-8;
-    }
-
-    p {
-        @apply pt-2;
-        @apply pb-1;
-    }
-
-    p, blockquote, pre {
-        @apply overflow-auto;
-    }
-
-    pre {
-        @apply mb-4;
-        @apply p-4;
-        /*@apply whitespace-pre-wrap;*/
-        @apply text-sm;
-    }
-
-    code, pre {
-        font-family: monospace;
-        @apply text-sm;
-    }
-
-    ul {
-        @apply px-8;
-        @apply pb-4;
-        @apply list-disc;
-    }
-    ul {
-        h1, h2, h3, h4, h5, h6 {
-            @apply pt-2 pb-1;
-        }
-    }
-
-    ol {
-        @apply pl-8;
-        @apply pb-2;
-        @apply list-decimal;
-    }
-    ol ol {
-        @apply list-[lower-roman];
-    }
-
-    /**/
-    /* Top header section (above nav bar) */
-    /**/
-    header {
-        @apply pt-8;
-
-        #header-site-title {
-            @apply pt-2 pb-2;
-            @apply text-4xl;
-            font-family: 'Inter', var(--font-sans);
-            @apply font-bold;
-        }
-    }
-    /**/
-    /* End top header section (above nav bar) */
-    /**/
-
-    /**/
-    /* Nav bar section */
-    /**/
-    nav {
-        @apply inline-flex;
-        @apply flex-wrap;
-        @apply pt-2 pb-2;
-    }
-
-    .nav-item {
-        @apply inline-flex;
-        @apply pr-4;
-    }
-
-    .nav-hr-bottom {
-        @apply block;
-        /*@apply mt-4 mb-2;*/
-        @apply border-gray-400;
-    }
-    /**/
-    /* End nav bar section */
-    /**/
-
-    /**/
-    /* Breadcrumbs section */
-    /**/
-    .breadcrumbs {
-        @apply pt-8 pb-2;
-    }
-
-    .breadcrumbs-separator, .breadcrumbs-item {
-        @apply text-sm;
-        font-family: 'Inter', var(--font-sans);
-        @apply font-light;
-    }
-    /**/
-    /* End breadcrumbs section */
-    /**/
-
-    /**/
-    /* Home page header section */
-    /**/
-    .home-page-header {
-        /*
-        Home page does not have have breadcrumbs & the associated padding;
-        add padding to create separation from header/nav area.
-        */
-        @apply pt-8;
-    }
-    /**/
-    /* End home page header section */
-    /**/
-
-    /**/
-    /* Single page header section */
-    /**/
-    .page-description {
-        @apply pt-2 pb-2;
-        @apply text-2xl;
-        font-family: 'Inter', var(--font-sans);
-        @apply font-semibold;
-    }
-
-    .page-header-author {
-        @apply pt-2 pb-0;
-        @apply text-sm;
-        @apply font-semibold;
-    }
-
-    .page-header-date {
-        @apply pt-2 pb-2;
-        @apply text-sm;
-    }
-    .page-header-hr-bottom {
-        @apply mt-4 mb-2;
-        @apply border-gray-400;
-    }
-
-    .terms {
-
-        @apply pt-2 pb-2;
-        @apply text-sm;
-    }
-    .terms-item {
-        /*@apply bg-gray-100; TODO respect color scheme*/
-        @apply p-1;
-    }
-    /**/
-    /* End single page header section */
     /**/
 
     /**/
@@ -634,13 +480,14 @@ html:has(#color-scheme-selector-light:checked) {
         @apply justify-between;
 
         /*@apply mt-2;*/
+        /*@apply mt-8 mb-8;*/
         @apply pt-8 pb-8;
 
         @apply text-xs;
         @apply font-light;
     }
     .pagination-single-item {
-        @apply basis-4/10;
+        @apply basis-5/10;
 
         white-space: nowrap;
         overflow: hidden;
@@ -659,25 +506,16 @@ html:has(#color-scheme-selector-light:checked) {
         text-overflow: ellipsis;
     }
     .pagination-single-hr-bottom {
-        @apply border-gray-400;
+        @apply border-gray-300;
     }
     /**/
     /* End single page pagination section (next/prev) */
     /**/
 
-    /**/
-    /* Single page content section */
-    /**/
-    /*.page-content {*/
-    /*    @apply pt-4;*/
-    /*}*/
-    /*.page-content-hr-bottom {*/
-    /*    @apply mt-4 mb-2;*/
-    /*    @apply border-gray-400;*/
-    /*}*/
-    /**/
-    /* End single page content section */
-    /**/
+    footer {
+        @apply pt-8 pb-2;
+    }
+
 }
 /**/
 /* End base styles */
